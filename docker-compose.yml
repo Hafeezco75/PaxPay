@@ -1,0 +1,43 @@
+services:
+  app:
+    image: postgres
+    environment:
+      DOCKER_HUB_USERNAME: ${DOCKER_HUB_USERNAME}
+      DOCKER_HUB_PASSWORD: ${DOCKER_HUB_PASSWORD}
+    ports:
+      - "8082:8080"
+    command:
+      - docker run -p 8089:8080 -e POSTGRES_PASSWORD=allahis001 postgres:latest
+    networks:
+      - paxpay-connect
+
+
+  db:
+    image: postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5430:5432"
+    command:
+      - docker run --name paxpay -e POSTGRES_PASSWORD=allahis001 -p 5432:5432 -d postgres
+    networks:
+      - paxpay-connect
+
+
+  rabbitmq:
+    image: rabbitmq/
+    environment:
+    ports:
+      - "5432:5436"
+      - "15362:15362"
+    exchanges:
+      - myFirstExchange
+      - mySecondExchange
+    queues:
+    bindings:
+
+networks:
+    paxpay-connect:
+      driver: bridge
