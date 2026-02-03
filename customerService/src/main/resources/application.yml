@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: customerService
+
+  datasource:
+    username: root
+    password: Allahisone
+    url: jdbc:mysql://${db_url:localhost}:3306/payments
+    name: payments
+
+  jpa:
+    show-sql: true
+    database: postgresql
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+        hbm2ddl:
+          auto: update
+
+jwt:
+  secret:
+    key: 4KwRCqWR2pDRnI4VKa3Qk0tImVX/hOTG+asE3B1VYm0=
+
+
+#logging:
+#  level:
+#    org:
+#      springframework:
+#        web:
+#          servlet:
+#            DispatcherServlet=DEBUG

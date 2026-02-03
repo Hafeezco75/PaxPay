@@ -1,0 +1,29 @@
+jwt:
+  secret:
+    key: 4KwRCqWR2pDRnI4VKa3Qk0tImVX/hOTG+asE3B1VYm0=
+
+  expiration: 86400000
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: create
+
+    show-sql: true
+
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+        id:
+        new_generator_mappings: true
+
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: Allahisone
+    url: jdbc:mysql://${db_url:localhost}:3306/payments
+
+  security:
+    enabled: false

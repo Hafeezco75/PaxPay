@@ -11,3 +11,8 @@
 /NotificationService/src/main/resources/application.properties/
 /walletService/src/main/resources/application.properties/
 
+.gitignore/
+.env
+Paxpay/application.yml/
+Dockerfile/
+
